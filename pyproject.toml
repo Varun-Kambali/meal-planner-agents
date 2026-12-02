@@ -44,6 +44,7 @@ Repository = "https://github.com/Varun-Kambali/meal-planner-agents"
 dev = [
     "pytest",
     "pytest-cov",
+    "pytest-xdist",
     "anyio",
     # Starlette's TestClient is built on it.
     "httpx",
