@@ -4,6 +4,7 @@
     "standard": "WCAG2AA",
     "levelCapWhenNeedsReview": "warning",
     "timeout": 30000,
+    "concurrency": 4,
     "chromeLaunchConfig": {
       "args": ["--no-sandbox", "--blink-settings=preferredColorScheme=1"]
     }
