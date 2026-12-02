@@ -4,6 +4,8 @@
 // every other issue does.
 //
 // pa11y.json is the light run as it is. The dark run is the same with Chrome told to prefer dark.
+// It checks four screens at a time. pa11y-ci opens each screen in its own incognito context, so
+// the state one screen seeds through /__seed never reaches another.
 // Chrome is the system's (Google Chrome on the CI runner and on a Mac), or PUPPETEER_EXECUTABLE_PATH.
 
 import { spawn } from 'node:child_process'

@@ -15,8 +15,9 @@ lint:
 	uv run mypy
 
 # The coverage gate measures evals/ as well as the app, since it computes the published numbers.
+# -n auto runs the tests on every core (pytest-xdist); coverage is combined across the workers.
 test:
-	uv run pytest --cov=src --cov=evals --cov-fail-under=$(COV_MIN)
+	uv run pytest -n auto --cov=src --cov=evals --cov-fail-under=$(COV_MIN)
 
 foods:
 	uv run $(if $(wildcard $(ENV_FILE)),--env-file $(ENV_FILE)) --group build-data python scripts/build_foods.py
