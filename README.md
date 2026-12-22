@@ -86,7 +86,7 @@ flowchart TD
     Reader[Meal reader]
     Totals[Day and week totals]
   end
-  NM[nutrition-mcp v1.0.0 over stdio]
+  NM[nutrition-mcp over stdio]
   Model[Gemini through LiteLLM]
 
   App -- "rules" --> Expand
@@ -116,7 +116,7 @@ The browser keeps everything about the user in IndexedDB and sends the plan's ru
 | Language and tooling | Python 3.12, uv, ruff, mypy, pytest | One toolchain for build, lint, types and tests |
 | Agent graph | LangGraph 1.2 | The write, number, fit, check and repair steps as a graph, with slots in parallel and a bound on repair |
 | Model client | LiteLLM, `gemini/gemini-3.1-flash-lite` by default | One interface for any provider; the model id is a setting, and the default runs on Gemini's free tier |
-| Nutrition numbers | nutrition-mcp v1.0.0 over stdio (MCP Python SDK 2.x) | Every number from one sourced server, started by the API as a subprocess |
+| Nutrition numbers | nutrition-mcp over stdio (MCP Python SDK 2.x) | Every number from one sourced server, started by the API as a subprocess |
 | API | FastAPI, uvicorn, Pydantic | Server-sent events for the week; the models give the JSON Schemas the browser checks against |
 | Tracing | Langfuse 5, off without keys | Steps, calls, tokens and cost per run, with the user's words masked |
 | Browser app | React 19, Vite 8, TypeScript 7, IndexedDB | Static files any host can serve, and the user's data stays in the browser |

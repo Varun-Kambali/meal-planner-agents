@@ -1,6 +1,6 @@
 # Case study: meal-planner-agents
 
-Written at kickoff on 2026-10-21, updated at each milestone, and final for v1.0.0 on 2026-11-10.
+Written at kickoff on 2026-10-21, updated at each milestone, and final on 2026-11-10.
 
 ## Why: the problem
 
@@ -26,7 +26,7 @@ nutrition-mcp was the first half: sourced, computed nutrition numbers for the fo
 
 meal-planner-agents takes the rules of a meal plan the user already follows and writes a week of recipes that fit them: one per slot per day, each checked in code against the plan and against the others in its slot. Then it tracks the week: the user marks each meal as eaten, changed, swapped or skipped, types what they had when they went off plan, and sees each day and the week against the targets. Every nutrition number comes from nutrition-mcp over MCP, never from the model.
 
-In scope for v1:
+In scope:
 
 - **Plan rules:** day types with targets, slots with their style and time limits, kitchen gear, food rules, cuisines to draw on, shopping days.
 - **A week of recipes** the writer is asked to keep easy, with little oil and few ingredients, drawing on Indian, Japanese and Mediterranean cooking as the rules ask.
@@ -34,11 +34,11 @@ In scope for v1:
 - **Tracking** with one tap per meal, typed swaps read into foods and amounts, and day and week views.
 - **Evals** of the recipes against a single-call baseline, and of the meal reader against labelled meals.
 
-Out of scope for v1, and why:
+Out of scope, and why:
 
-- **Writing the plan itself.** The user brings it, which keeps v1 small enough to finish properly.
-- **Health conditions** such as diabetes or a diagnosed deficiency. They need condition-aware rules and reference intakes, and getting them wrong has real cost. v1 follows the plan's own targets.
-- **Shopping lists, a prep calendar, rotation across weeks, supplements and habits.** Each is its own feature, for after v1 ships.
+- **Writing the plan itself.** The user brings it, which keeps the project small enough to finish properly.
+- **Health conditions** such as diabetes or a diagnosed deficiency. They need condition-aware rules and reference intakes, and getting them wrong has real cost. The app follows the plan's own targets.
+- **Shopping lists, a prep calendar, rotation across weeks, supplements and habits.** Each is its own feature, for later.
 - **Medical advice of any kind.** The app never suggests a medicine, a supplement or a dose.
 
 ## Who and where: users and fit
