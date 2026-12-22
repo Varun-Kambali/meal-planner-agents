@@ -1,6 +1,6 @@
 # Requirements
 
-Status: done, v1.0.0, 2026-11-10. The food matches were reviewed again on 2026-11-11. Agreed at kickoff, 2026-10-21. The reasoning behind the project is in [case-study.md](case-study.md); the design is in [architecture.md](architecture.md).
+Status: done, 2026-11-10. The food matches were reviewed again on 2026-11-11. Agreed at kickoff, 2026-10-21. The reasoning behind the project is in [case-study.md](case-study.md); the design is in [architecture.md](architecture.md).
 
 ## Problem
 
@@ -8,14 +8,14 @@ People who already follow a meal plan still have to turn every slot of it into s
 
 ## Users
 
-1. **A person who follows a plan they wrote themselves,** with fitness goals and little time or energy to cook. v1 is built around this user.
+1. **A person who follows a plan they wrote themselves,** with fitness goals and little time or energy to cook. The app is built around this user.
 2. **A person whose dietitian or coach gave them a plan.** They enter its rules once.
-3. **A dietitian or coach** who writes the rules for a client. v1 supports this only through exporting and importing the rules file; a dashboard for many clients is out of scope.
+3. **A dietitian or coach** who writes the rules for a client. The app supports this only through exporting and importing the rules file; a dashboard for many clients is out of scope.
 4. **Developers** who need a model to generate something under hard limits. The pattern here (the model writes, code checks every number against a data server over MCP, failures go back with reasons) carries over to other generation tasks.
 
 ## Definition of done
 
-v1 is done when a person could rely on it: every MVP box below is ticked, it runs from a fresh clone by following the README, the tests and the smoke eval pass in CI, and nothing breaks on the basic paths (bad rules, a model timeout, a typed food that isn't in the data). Progress is tracked against the milestones, not dates.
+The project is done when a person could rely on it: every MVP box below is ticked, it runs from a fresh clone by following the README, the tests and the smoke eval pass in CI, and nothing breaks on the basic paths (bad rules, a model timeout, a typed food that isn't in the data). Progress is tracked against the milestones, not dates.
 
 ## MVP features
 
@@ -65,7 +65,7 @@ v1 is done when a person could rely on it: every MVP box below is ticked, it run
 ### Backend
 
 - [x] **FastAPI, stateless.** Endpoints to write a week (streaming), replace one recipe, read a typed meal, and summarise a day or a week from a log. Each request carries everything it needs.
-- [x] **nutrition-mcp `v1.0.0`** is a pinned dependency, run as a stdio subprocess. Only its read-only tools are called.
+- [x] **nutrition-mcp** is a pinned dependency, run as a stdio subprocess. Only its read-only tools are called.
 - [x] **One model client** (LiteLLM) with timeouts, retries with backoff and structured output parsed into Pydantic models. The model id lives in config; the default is a free-tier Gemini model.
 - [x] **Rate limits and request size limits** on the public endpoints; CORS set to the frontend's origin.
 - [x] **Structured JSON logs** with the request id, model, tokens, latency and cost of every model call, and never the user's rules or typed text.
@@ -96,7 +96,7 @@ v1 is done when a person could rely on it: every MVP box below is ticked, it run
 - [x] The case study, kept current. An ADR for each decision.
 - [x] `portfolio.json` and the `portfolio` repo topic.
 
-## Non-goals for v1
+## Non-goals
 
 - Writing a plan or targets from scratch. The user brings the rules. (nutrition-mcp's `compute_targets` could later fill in calorie and protein targets for someone who has none.)
 - Health conditions such as diabetes or a diagnosed deficiency, condition-aware rules, and reference intakes by age and sex.
@@ -107,7 +107,7 @@ v1 is done when a person could rely on it: every MVP box below is ticked, it run
 - Accounts, login, sync between devices, and a dashboard for dietitians.
 - A mobile app, and recipes for more than one person.
 
-## Anti-goals: v1 fails if any of these happen, even if it runs
+## Anti-goals: the project fails if any of these happen, even if it runs
 
 - A nutrition number reaches the user without coming from nutrition-mcp through code.
 - A recipe that breaks a hard rule is shown as passing, or a failure is hidden.
@@ -143,7 +143,7 @@ v1 is done when a person could rely on it: every MVP box below is ticked, it run
 | M2 | Recipe pipeline | For a plan file, the graph writes a week from the CLI and from the streaming API, with every hard check and the bounded repair in code, plus replacing one recipe. Unit tests with a mocked model pass; one live week on a synthetic plan is reviewed |
 | M3 | Tracking | Reading a typed meal, and day and week summaries, work through the API, with tests for missing foods, unknown units and bad logs |
 | M4 | Evals and tracing | 20 synthetic plans and about 50 typed meals committed. Baseline and pipeline runs committed with date, model and commit. The smoke eval blocks a PR on regression. Langfuse traces show cost and latency per week |
-| M5 | UI and ship | Design system saved, React UI done and checked at desktop and phone widths with the keyboard, browser storage with export and import, Docker image smoke-tested in CI, demo deployed (after a yes), README with the demo GIF and numbers, case study final, `v1.0.0` tagged |
+| M5 | UI and ship | Design system saved, React UI done and checked at desktop and phone widths with the keyboard, browser storage with export and import, Docker image smoke-tested in CI, demo deployed (after a yes), README with the demo GIF and numbers, case study final, first stable release tagged |
 
 ## Open items
 
